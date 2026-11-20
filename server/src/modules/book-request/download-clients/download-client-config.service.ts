@@ -10,7 +10,12 @@ import type {
   DownloadClientType,
   PathMappingHardlinkTestResult,
 } from '@bookorbit/types';
-import { DOWNLOAD_CLIENT_CREDENTIAL_KIND, DOWNLOAD_CLIENT_DELIVERY, DOWNLOAD_CLIENT_REMOVES_COMPLETED } from '@bookorbit/types';
+import {
+  DOWNLOAD_CLIENT_CREDENTIAL_KIND,
+  DOWNLOAD_CLIENT_DELIVERY,
+  DOWNLOAD_CLIENT_REMOVES_COMPLETED,
+  DOWNLOAD_CLIENT_STAGES_LOCALLY,
+} from '@bookorbit/types';
 
 import { isUniqueViolation } from '../../../common/utils/db-error.utils';
 import { sanitizeLogValue } from '../../../common/utils/log-sanitize.utils';
@@ -305,7 +310,7 @@ export class DownloadClientConfigService {
   }
 
   private adapterStagesLocally(adapterType: DownloadClientType): boolean {
-    return typeof this.registry.find(adapterType)?.stage === 'function';
+    return DOWNLOAD_CLIENT_STAGES_LOCALLY[adapterType];
   }
 
   private async requireClient(id: number): Promise<DownloadClientWithMappings> {

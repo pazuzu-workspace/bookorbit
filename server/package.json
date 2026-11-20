@@ -36,6 +36,7 @@
     "predb:seed": "pnpm --filter @bookorbit/types build",
     "db:seed": "tsx src/scripts/db-seed.ts",
     "db:seed:apple-stats": "tsx --env-file-if-exists=.env src/scripts/seed-apple-source-stats.ts",
+    "sftp:retry": "tsx --env-file-if-exists=.env src/scripts/sftp-retry.ts",
     "tts:register-kokoro": "tsx --env-file-if-exists=.env src/scripts/register-kokoro-provider.ts",
     "whats-new:preview": "tsx src/scripts/whats-new-preview.ts",
     "whats-new:lint": "tsx src/scripts/whats-new-lint.ts",
@@ -108,6 +109,7 @@
     "rxjs": "^7.8.2",
     "sharp": "^0.35.5",
     "socket.io": "^4.8.4",
+    "ssh2-sftp-client": "^12.1.1",
     "undici": "^8.12.4",
     "unzipper": "^0.12.5",
     "zod": "^4.6.7"

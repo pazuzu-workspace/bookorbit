@@ -15,6 +15,7 @@ import {
   canonicalizeBookRequestIsbn,
   DELIVERY_BY_DOWNLOAD_SOURCE,
   DOWNLOAD_CLIENT_DELIVERY,
+  DOWNLOAD_CLIENT_STAGES_LOCALLY,
   DOWNLOAD_CLIENT_TYPES,
   GRABBABLE_BOOK_REQUEST_STATUSES,
   GRAB_FAILURE_CODES,
@@ -825,7 +826,7 @@ export class RequestFulfillmentService {
   }
 
   private stagesLocally(adapterType: keyof typeof DOWNLOAD_CLIENT_DELIVERY): boolean {
-    return typeof this.registry.find(adapterType)?.stage === 'function';
+    return DOWNLOAD_CLIENT_STAGES_LOCALLY[adapterType];
   }
 
   private assertClientCanDeliver(client: { name: string; adapterType: keyof typeof DOWNLOAD_CLIENT_DELIVERY }, source: BookRequestDownloadSource) {

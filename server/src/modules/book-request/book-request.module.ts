@@ -1,4 +1,5 @@
 import { Module, forwardRef } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { SetupOverviewModule } from '../setup-overview/setup-overview.module';
 
 import { AppSettingsModule } from '../app-settings/app-settings.module';
@@ -25,7 +26,7 @@ import { BookRequestSetupFlow } from './book-request.setup-flow';
 import { RequestCredentialService } from './request-credential.service';
 import { RequestDownloadJobRepository } from './request-download-job.repository';
 import { RequestDownloadJobSource } from './request-download-job-source';
-import { DOWNLOAD_CLIENT_ADAPTERS } from './download-clients/download-client-adapter';
+import { DOWNLOAD_CLIENT_ADAPTERS, type DownloadClientAdapter } from './download-clients/download-client-adapter';
 import { DownloadClientConfigService } from './download-clients/download-client-config.service';
 import { DownloadClientReconciliationService } from './download-clients/download-client-reconciliation.service';
 import { DownloadClientController } from './download-clients/download-client.controller';
@@ -73,6 +74,8 @@ import { RequestUserCleanupService } from './fulfillment/request-user-cleanup.se
 import { RequestCompanionService } from './fulfillment/request-companion.service';
 import { RequestVerificationService } from './fulfillment/request-verification.service';
 import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
+import { sftpStagingConfig } from './sftp-staging/sftp-staging.config';
+import { QBITTORRENT_CLIENT_ADAPTER, SFTP_STAGING_PROVIDERS } from './sftp-staging/sftp-staging.providers';
 
 /**
  * The dependency on `BookDockModule` is one way and must stay that way. The dock must not learn
@@ -80,6 +83,7 @@ import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
  */
 @Module({
   imports: [
+    ConfigModule.forFeature(sftpStagingConfig),
     SetupOverviewModule,
     LibraryModule,
     AppSettingsModule,
@@ -127,10 +131,11 @@ import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
     SabnzbdAdapter,
     TorboxApiClient,
     TorboxAdapter,
+    ...SFTP_STAGING_PROVIDERS,
     {
       provide: DOWNLOAD_CLIENT_ADAPTERS,
       useFactory: (
-        qbittorrent: QbittorrentAdapter,
+        qbittorrent: DownloadClientAdapter,
         transmission: TransmissionAdapter,
         deluge: DelugeAdapter,
         rtorrent: RtorrentAdapter,
@@ -138,7 +143,7 @@ import { RequestWatchdogService } from './fulfillment/request-watchdog.service';
         sabnzbd: SabnzbdAdapter,
         torbox: TorboxAdapter,
       ) => [qbittorrent, transmission, deluge, rtorrent, nzbget, sabnzbd, torbox],
-      inject: [QbittorrentAdapter, TransmissionAdapter, DelugeAdapter, RtorrentAdapter, NzbgetAdapter, SabnzbdAdapter, TorboxAdapter],
+      inject: [QBITTORRENT_CLIENT_ADAPTER, TransmissionAdapter, DelugeAdapter, RtorrentAdapter, NzbgetAdapter, SabnzbdAdapter, TorboxAdapter],
     },
 
     IndexerRepository,
