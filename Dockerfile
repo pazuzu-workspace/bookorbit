@@ -3,8 +3,11 @@ ARG NODE_IMAGE=node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7e
 FROM ${NODE_IMAGE} AS base
 RUN npm install -g pnpm@11.28.9
 
-# Stage 1: Build client
-FROM base AS client-builder
+# Stage 1: Build client (output is static, so run on the builder's native platform)
+FROM --platform=$BUILDPLATFORM ${NODE_IMAGE} AS client-base
+RUN npm install -g pnpm@11.28.9
+
+FROM client-base AS client-builder
 WORKDIR /app
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
