@@ -36,3 +36,4 @@ GITHUB_RELEASES_REPO=neonsolstice/playground pnpm whats-new:preview v4.2.0
 | `setup-kobo-cloudscraper.ts`         | `pnpm setup:kobo-cloudscraper`                       | Set up the Kobo cloudscraper integration.     |
 | `backfill-reading-session-events.ts` | `tsx src/scripts/backfill-reading-session-events.ts` | One-off backfill of reading-session events.   |
 | `bench-user-statistics.ts`           | `tsx src/scripts/bench-user-statistics.ts`           | Benchmark the user-statistics queries.        |
+| `sftp-doctor.ts`                     | `pnpm sftp:doctor [-- --path <p>] [--debug]`         | Diagnose the SFTP staging config and link.    |

@@ -37,6 +37,7 @@
     "db:seed": "tsx src/scripts/db-seed.ts",
     "db:seed:apple-stats": "tsx --env-file-if-exists=.env src/scripts/seed-apple-source-stats.ts",
     "sftp:retry": "tsx --env-file-if-exists=.env src/scripts/sftp-retry.ts",
+    "sftp:doctor": "tsx --env-file-if-exists=.env src/scripts/sftp-doctor.ts",
     "tts:register-kokoro": "tsx --env-file-if-exists=.env src/scripts/register-kokoro-provider.ts",
     "whats-new:preview": "tsx src/scripts/whats-new-preview.ts",
     "whats-new:lint": "tsx src/scripts/whats-new-lint.ts",
